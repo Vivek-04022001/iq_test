@@ -1,0 +1,31 @@
+{
+  "name": "iq-test-spa",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "server": "npm --prefix server start",
+    "server:dev": "npm --prefix server run dev",
+    "server:install": "npm --prefix server install",
+    "server:migrate": "npm --prefix server run migrate",
+    "server:seed": "npm --prefix server run seed:questions && npm --prefix server run seed:admin"
+  },
+  "dependencies": {
+    "@tabler/icons-react": "^3.44.0",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.40.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwind-merge": "^3.6.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.5.0",
+    "postcss": "^8.5.15",
+    "tailwindcss": "^3.4.19",
+    "vite": "^5.4.11"
+  }
+}

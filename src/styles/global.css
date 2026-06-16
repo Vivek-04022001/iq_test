@@ -1,0 +1,249 @@
+/* ============================================================
+   Design System Tokens — "Ivy League" institutional aesthetic
+   ============================================================ */
+:root {
+  /* Palette */
+  --color-navy: #0f2742;          /* Oxford / institutional navy */
+  --color-navy-deep: #0a1c30;
+  --color-crimson: #7a2230;       /* maroon accent */
+  --color-crimson-bright: #9c2b3b;
+  --color-gold: #b08d57;          /* brass detailing */
+  --color-gold-soft: #c9ab7c;
+  --color-ivory: #f7f3ea;         /* parchment background */
+  --color-ivory-deep: #efe8d8;
+  --color-paper: #fdfcf8;
+  --color-charcoal: #23262b;      /* body text */
+  --color-charcoal-soft: #4a4f57;
+  --color-hairline: #d8d0bf;
+  --color-hairline-strong: #c5bca6;
+  --color-white: #ffffff;
+  --color-success: #2f6b4f;
+  --color-error: #9c2b3b;
+
+  /* Typography
+     - Cormorant Garamond: elegant display/headings/numerals (delicate at small sizes,
+       so reserved for headings, gauge numerals, and large display figures).
+     - Source Serif 4: readable serif for body copy and all UI text.
+     Token names --font-serif / --font-sans are preserved so existing rules keep working;
+     --font-sans now maps to a body serif rather than a sans. */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.9rem;
+  --fs-base: 1rem;
+  --fs-md: 1.15rem;
+  --fs-lg: 1.4rem;
+  --fs-xl: 1.85rem;
+  --fs-2xl: 2.7rem;
+  --fs-3xl: 3.9rem;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Radii & elevation */
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+  /* Layered, restrained elevation — a tight contact shadow plus a soft ambient
+     one reads as printed-on-paper depth rather than generic drop shadow. */
+  --shadow-sm: 0 1px 1px rgba(15, 39, 66, 0.05), 0 2px 6px rgba(15, 39, 66, 0.05);
+  --shadow-md: 0 2px 4px rgba(15, 39, 66, 0.06), 0 10px 28px rgba(15, 39, 66, 0.11);
+  --shadow-lg: 0 4px 8px rgba(15, 39, 66, 0.07), 0 22px 54px rgba(15, 39, 66, 0.17);
+  /* Warm-toned elevation for gold/brass accents on hover. */
+  --shadow-gold: 0 2px 6px rgba(176, 141, 87, 0.18), 0 12px 30px rgba(176, 141, 87, 0.16);
+  /* Subtle inset highlight along the top edge of cards (paper sheen). */
+  --sheen-top: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+  --maxw-content: 760px;
+  --maxw-wide: 1040px;
+
+  --transition: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: 1.65;
+  color: var(--color-charcoal);
+  background-color: var(--color-ivory);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(176, 141, 87, 0.06), transparent 38%),
+    radial-gradient(circle at 82% 0%, rgba(15, 39, 66, 0.05), transparent 42%),
+    /* Faint diagonal weave for a parchment/laid-paper texture; very low
+       contrast so it reads as material, not pattern. */
+    repeating-linear-gradient(
+      45deg,
+      rgba(176, 141, 87, 0.018) 0px,
+      rgba(176, 141, 87, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-navy);
+  line-height: 1.16;
+  letter-spacing: 0.005em;
+  margin: 0;
+}
+
+p { margin: 0; }
+
+button { font-family: inherit; cursor: pointer; }
+
+a { color: var(--color-crimson); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 0 4px rgba(176, 141, 87, 0.18);
+}
+
+/* ---------- Layout primitives ---------- */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--maxw-content);
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+}
+
+.container--wide { max-width: var(--maxw-wide); }
+
+.section-pad { padding: var(--space-8) 0; }
+
+/* ---------- Utility text ---------- */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+.eyebrow--light { color: var(--color-gold-soft); }
+
+.lead {
+  font-family: var(--font-serif);
+  font-size: var(--fs-md);
+  color: var(--color-charcoal-soft);
+  line-height: 1.7;
+}
+
+.hairline {
+  border: none;
+  border-top: 1px solid var(--color-hairline);
+  margin: var(--space-6) 0;
+}
+
+.hairline--gold {
+  border-top: 1px solid var(--color-gold);
+  opacity: 0.5;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: background-color var(--transition), color var(--transition),
+    border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.btn:active { transform: translateY(1px); }
+
+.btn--primary {
+  background-color: var(--color-navy);
+  color: var(--color-ivory);
+  border-color: var(--color-navy);
+}
+.btn--primary:hover { background-color: var(--color-navy-deep); box-shadow: var(--shadow-md); }
+
+.btn--crimson {
+  background-color: var(--color-crimson);
+  color: var(--color-ivory);
+  border-color: var(--color-crimson);
+}
+.btn--crimson:hover { background-color: var(--color-crimson-bright); box-shadow: var(--shadow-md); }
+
+.btn--ghost {
+  background-color: transparent;
+  color: var(--color-navy);
+  border-color: var(--color-hairline-strong);
+}
+.btn--ghost:hover { border-color: var(--color-navy); background-color: rgba(15, 39, 66, 0.04); }
+
+.btn--gold {
+  background-color: var(--color-gold);
+  color: var(--color-navy-deep);
+  border-color: var(--color-gold);
+  font-weight: 700;
+}
+.btn--gold:hover { background-color: var(--color-gold-soft); box-shadow: var(--shadow-gold); }
+
+/* Ghost button tuned for use on the dark navy hero band. */
+.btn--hero-ghost {
+  background-color: transparent;
+  color: var(--color-ivory);
+  border-color: rgba(201, 171, 124, 0.55);
+}
+.btn--hero-ghost:hover {
+  border-color: var(--color-gold);
+  background-color: rgba(201, 171, 124, 0.12);
+}
+
+.btn--lg { padding: var(--space-4) var(--space-7); font-size: var(--fs-base); }
+
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+/* ---------- Cards ---------- */
+.card {
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm), var(--sheen-top);
+}
+
+/* ---------- Animations ---------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 360ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
